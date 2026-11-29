@@ -218,18 +218,6 @@ $("#copyEmail").addEventListener("click", async () => {
   toast("Email copied");
 });
 
-/* ---------- hero: the eyes box blinks now and then, like the drowsiness detector ---------- */
-(function blink() {
-  if (reduceMotion) return;
-  const box = $(".det-eyes"), label = $(".det-eyes .det-label");
-  setInterval(() => {
-    if (document.hidden) return;
-    box.classList.add("blink");
-    label.textContent = "eyes closed · motor off";
-    setTimeout(() => { box.classList.remove("blink"); label.textContent = "eyes open · motor on"; }, 1100);
-  }, 7000);
-})();
-
 /* ---------- nav: highlight the section in view ---------- */
 (function activeNav() {
   const links = $$(".nav a");
