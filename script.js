@@ -13,7 +13,7 @@ const DEMOS = {
     title: "CodeReviewX: code review you can check",
     body: "Paste Python and get a health score for every function, with the reason behind each number. A deterministic analyzer measures the code first; explanations only describe what it found.",
     points: [
-      "Defect-risk model trained on 147,097 functions from 11 open-source repos",
+      "Defect-risk model trained on 147,097 functions from 11 open-source repos: AUC 0.722 on unseen repos, catching 49% of buggy functions in the riskiest 20%",
       "Call graph, factor heat map and a measured, behaviour-preserving refactor",
       "This demo runs the same Python code as the server, compiled to WebAssembly",
     ],
@@ -238,7 +238,7 @@ $("#copyEmail").addEventListener("click", async () => {
    Particles drift, link up like a network, and reach toward the cursor. */
 (function constellation() {
   const canvas = $("#bgCanvas"), ctx = canvas.getContext("2d");
-  const COLORS = ["#3B2BFF", "#FF3D77"];
+  const COLORS = ["#8B80FF", "#FF3D77"];   // lilac and signal pink, bright on the dark page
   const mouse = { x: -9999, y: -9999 };
   const LINK = 130, REACH = 170;
   let W, H, nodes = [], rafId = null;
@@ -275,7 +275,7 @@ $("#copyEmail").addEventListener("click", async () => {
       for (let j = i + 1; j < nodes.length; j++) {
         const q = nodes[j], d = Math.hypot(p.x - q.x, p.y - q.y);
         if (d < LINK) {
-          ctx.globalAlpha = (1 - d / LINK) * 0.35;
+          ctx.globalAlpha = (1 - d / LINK) * 0.45;
           ctx.strokeStyle = p.c;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
