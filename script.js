@@ -234,4 +234,76 @@ $("#copyEmail").addEventListener("click", async () => {
   links.forEach(a => { const s = $(a.getAttribute("href")); if (s) io.observe(s); });
 })();
 
+/* ---------- live constellation background ----------
+   Particles drift, link up like a network, and reach toward the cursor. */
+(function constellation() {
+  const canvas = $("#bgCanvas"), ctx = canvas.getContext("2d");
+  const COLORS = ["#3B2BFF", "#FF3D77"];
+  const mouse = { x: -9999, y: -9999 };
+  const LINK = 130, REACH = 170;
+  let W, H, nodes = [], rafId = null;
+
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(110, (W * H) / 13000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.6 + 0.8, c: COLORS[Math.random() < 0.6 ? 0 : 1]
+    }));
+  }
+  function move() {
+    for (const p of nodes) {
+      const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+      if (d < REACH && d > 1) { p.vx += (dx / d) * 0.012; p.vy += (dy / d) * 0.012; }
+      const speed = Math.hypot(p.vx, p.vy);
+      if (speed > 1.1) { p.vx *= 0.92; p.vy *= 0.92; }
+      if (speed < 0.15) { p.vx *= 1.04; p.vy *= 1.04; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      const p = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const q = nodes[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < LINK) {
+          ctx.globalAlpha = (1 - d / LINK) * 0.35;
+          ctx.strokeStyle = p.c;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (dm < REACH) {
+        ctx.globalAlpha = (1 - dm / REACH) * 0.75;
+        ctx.strokeStyle = COLORS[1];
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 0.85;
+    for (const p of nodes) {
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop() { move(); draw(); rafId = requestAnimationFrame(loop); }
+  function start() { if (!rafId && !reduceMotion) loop(); }
+  function stop() { cancelAnimationFrame(rafId); rafId = null; }
+
+  resize();
+  reduceMotion ? draw() : start();      // reduced motion: one still frame
+  window.addEventListener("resize", () => { resize(); if (reduceMotion) draw(); });
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start())); // save battery
+  window.addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+})();
+
 $("#year").textContent = new Date().getFullYear();

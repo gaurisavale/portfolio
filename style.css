@@ -53,7 +53,10 @@ h2 { font-size: var(--step-3); }
 p { margin: 0 0 1em; }
 :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
 
-.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 1; }
+
+/* live constellation: drawn above section backgrounds, below all content (.wrap is z-index 1) */
+#bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
 
