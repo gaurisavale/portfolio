@@ -81,7 +81,6 @@ const CERTIFICATES = [
   { title: "Network Automation with Red Hat Ansible Automation Platform (DO457)", issuer: "Red Hat", date: "Jul 2026", file: "redhat-do457.jpg",
     verify: "https://www.credly.com/badges/72f47bc8-1907-4037-9d03-9d4f9d2e2ea2" },
   { title: "Virtual Internship Program", issuer: "ServiceNow University, AICTE and SmartBridge", date: "Jun 2026", file: "servicenow-virtual-internship.jpg" },
-  { title: "Cybersecurity Essentials", issuer: "Cisco Networking Academy", date: "Jun 2026" },
   { title: "Red Hat System Administration I (RH124)", issuer: "Red Hat", date: "Apr 2026", file: "redhat-rh124.jpg" },
   { title: "Data Structures and Algorithms using Python, Part 1", issuer: "Infosys Springboard", date: "Nov 2025", file: "infosys-dsa.jpg" },
   { title: "Cloud Security Essentials for Executives", issuer: "AWS Training & Certification", date: "Jul 2025", file: "aws-cloud-security.jpg" },
