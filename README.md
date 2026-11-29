@@ -1,53 +1,34 @@
-# Gauri Savale Portfolio
+# Gauri Savale · portfolio
 
-Personal portfolio website for the CA3 JavaScript Lab mini project.
-Built with plain HTML, CSS and JavaScript. No frameworks. The only library is pdf.js, loaded only when someone reads a PDF resume.
+Live at **https://gaurisavale.github.io/portfolio/**
+
+Personal site where every software project runs live on the page: CodeReviewX, MindEase, VisionTale and Musify. Hand-written HTML, CSS and JavaScript, no frameworks or build step.
 
 ## Files
 
 ```
-index.html      page structure and content
-style.css       design: colours, fonts, layout, light/dark themes
-script.js       interactivity + editable data (certificates)
+index.html          content and page structure
+style.css           design tokens at the top: colours, type scale
+script.js           live demo list, certificate list, small interactions
 assets/
+  profile.jpg       900 × 900 portrait
+  favicon.svg
+  fonts/archivo.woff2   self-hosted Archivo variable font (weight + width axes)
+  certificates/         full-size certificate images
+  certificates/thumbs/  640 px thumbnails for the grid
   Gauri_Savale_Resume.pdf
-  profile.jpg               add your photo (square works best)
-  certificates/             add certificate images (names listed in script.js)
 ```
 
-## JavaScript features (good for the viva)
+## Editing
 
-1. Light / dark theme toggle, remembered with `localStorage`
-2. Tab switching: one section shown at a time, URL hash updated, arrow-key navigation
-3. Rotating word in the hero (`setInterval`)
-4. Blinking-eyes demo that mirrors the drowsiness project: eyes found = motor on, no eyes = motor off
-5. Project filter buttons using `data-tags`
-6. Certificate cards generated from data, opening in a `<dialog>` viewer
-7. Copy-email button using the Clipboard API, with a fallback
-8. Contact form validation (regex email check) that opens the visitor's email app
-9. Visitor counter: `fetch()` to the free Abacus counter API (`/hit` adds 1, `/get` reads), counted once per session with `sessionStorage`, animated with `requestAnimationFrame`
-10. Resume skill extractor: upload a PDF/TXT (button or drag-and-drop), text pulled out with pdf.js or `FileReader`, matched against a skills dictionary with regex, results grouped and compared with my own skills. Runs fully in the browser
+- **Add a certificate:** put the image in `assets/certificates/` and a 640 px copy in `assets/certificates/thumbs/` with the same name, then add a line to `CERTIFICATES` in `script.js`.
+- **Add a live demo:** add an entry to `DEMOS` in `script.js` and a matching tab button in the `.switch` block of `index.html`. The demo site must allow being shown in a frame (GitHub Pages and Vercel do by default).
 
-### Visual effects (script.js block 12)
+## Live demos it embeds
 
-- **Live background**: `<canvas>` particle network drawn with `requestAnimationFrame`. Nearby particles link up like a neural net and reach toward the cursor. Pauses when the tab is hidden, recolours with the theme
-- **Aurora blobs**: blurred gradient circles drifting with CSS `@keyframes`
-- **Hero name**: letters fly in one by one, then a gradient sheen sweeps across
-- **Cursor glow + 3D tilt** on cards (`pointermove`, CSS variables, `perspective`)
-- **Eyes follow the cursor** (`Math.atan2` to aim each iris)
-- **Sliding tab pill** (`MutationObserver` watches `aria-selected`)
-- **Staggered entrance** when a tab opens, **skill bars fill up** on the Skills tab
-- Everything respects `prefers-reduced-motion`
-
-## To finish before submission
-
-- [ ] Add `assets/profile.jpg`
-- [ ] Add Class X / XII school details in `index.html` (Education section)
-- [ ] Add certificate images using the file names in `script.js`
-
-## Publish on GitHub Pages
-
-1. Create a new public repo, e.g. `portfolio`.
-2. Upload all files in this folder (keep the `assets` folder structure).
-3. Repo → Settings → Pages → Source: `Deploy from a branch`, Branch: `main`, folder `/ (root)` → Save.
-4. Your site goes live at `https://<username>.github.io/portfolio/` within a minute or two.
+| Project | Demo URL | Hosting |
+|---|---|---|
+| CodeReviewX | https://gaurisavale.github.io/CodeReviewX/ | GitHub Pages, built by the repo's `pages.yml` workflow |
+| MindEase | https://gaurisavale.github.io/mindease/ | GitHub Pages from the repo root |
+| VisionTale | https://shader-hero-two.vercel.app | Vercel |
+| Musify | https://gaurisavale.github.io/Musify/ | GitHub Pages |

@@ -3,352 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gauri Savale Portfolio</title>
-  <meta name="claude:viewport-fit-sides" content="cover">
-  <meta name="description" content="Gauri Savale, B.Tech Computer Science student at Symbiosis Institute of Technology. AI/ML, computer vision, NLP and full-stack projects.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=13">
-  <!-- Tab styles kept inline so tabs work even if an old style.css is cached -->
-  <style>
-    .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 0 0 10px; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { flex: none; color: var(--muted, #9BA1BF); text-decoration: none; font-size: .92rem; font-weight: 500;
-           padding: 7px 14px; border-radius: 99px; white-space: nowrap; }
-    .tab:hover { color: var(--ink, #ECEEF8); background: var(--surface-2, rgba(128,128,160,.15)); }
-    .tab[aria-selected="true"] { color: var(--accent-ink, #fff); background: var(--accent, #3442C8); }
-    .js-tabs .panel:not(.is-active) { display: none !important; }
-  </style>
+  <title>Gauri Savale · AI & computer vision projects</title>
+  <meta name="description" content="Computer science student building AI that sees, reads and listens. Try CodeReviewX and MindEase live, right on the page.">
+  <link rel="canonical" href="https://gaurisavale.github.io/portfolio/">
+  <meta name="theme-color" content="#17142E">
+
+  <meta name="author" content="Gauri Savale">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
-<!-- Live background: drifting colour blobs + interactive particle network (script.js, block 12) -->
-<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<a class="skip" href="#work">Skip to projects</a>
 
-<!-- ============ HEADER + TABS ============ -->
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a href="#home" class="brand" aria-label="Home"><span class="brand-mark">GS</span><span class="brand-name">Gauri Savale</span></a>
-    <div class="nav-actions">
-      <span id="viewCount" class="views mono" title="Portfolio visits" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.2 1.5 12c1.2 2.8 5 7 10.5 7s9.3-4.2 10.5-7C21.3 9.2 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
-        <b id="viewNumber">0</b><span class="views-label">views</span>
-      </span>
-      <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch colour theme">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="wrap">
-    <nav class="tabs" role="tablist" aria-label="Portfolio sections">
-      <a href="#home" role="tab" class="tab">Home</a>
-      <a href="#education" role="tab" class="tab">Education</a>
-      <a href="#skills" role="tab" class="tab">Skills</a>
-      <a href="#projects" role="tab" class="tab">Projects</a>
-      <a href="#certificates" role="tab" class="tab">Certificates</a>
-      <a href="#achievements" role="tab" class="tab">Achievements</a>
-      <a href="#contact" role="tab" class="tab">Contact</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="#top" class="mark" aria-label="Gauri Savale, back to top">GS</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="btn btn-small" href="assets/Gauri_Savale_Resume.pdf" download>Résumé</a>
   </div>
 </header>
 
-<main>
+<main id="top">
 
-  <!-- ============ HOME: hero + about + career interests ============ -->
-  <section id="home" class="panel" role="tabpanel" aria-label="Home">
-    <div class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">B.Tech Computer Science · Symbiosis Institute of Technology, Pune</p>
-          <h1>Gauri Savale</h1>
-          <p class="role">I build systems that <span id="rotator" class="rotator">see</span>.</p>
-          <p class="lede">Computer Science undergrad building projects across computer vision, NLP and full-stack development, from a webcam and an Arduino to a generative AI pipeline in the browser.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#projects">See my projects</a>
-            <a class="btn btn-ghost" href="assets/Gauri_Savale_Resume.pdf" download>Download resume</a>
-          </div>
-          <ul class="hero-links">
-            <li><a href="https://www.linkedin.com/in/gaurisavale" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://github.com/gaurisavale" target="_blank" rel="noopener">GitHub</a></li>
-            <li><span class="mono">Nagpur, India</span></li>
-          </ul>
-        </div>
-
-        <!-- A live nod to the drowsiness detection project: blinking eyes + an eye aspect ratio readout -->
-        <figure class="monitor" aria-label="Animated demo inspired by the drowsiness detection project">
-          <div class="monitor-head">
-            <span class="dot"></span><span class="mono">drowsiness_monitor.py</span>
-          </div>
-          <div class="photo-frame">
-            <img id="profilePhoto" src="assets/profile.jpg" alt="Photo of Gauri Savale" width="320" height="320">
-            <span class="initials" aria-hidden="true">GS</span>
-          </div>
-          <div class="eyes" aria-hidden="true">
-            <svg class="eye" viewBox="0 0 100 50"><ellipse cx="50" cy="25" rx="46" ry="22" class="sclera"/><circle cx="50" cy="25" r="11" class="iris"/><rect class="lid" x="0" y="0" width="100" height="50"/></svg>
-            <svg class="eye" viewBox="0 0 100 50"><ellipse cx="50" cy="25" rx="46" ry="22" class="sclera"/><circle cx="50" cy="25" r="11" class="iris"/><rect class="lid" x="0" y="0" width="100" height="50"/></svg>
-          </div>
-          <figcaption class="readout mono">
-            <span>eyes detected <b id="earValue">2</b></span>
-            <span id="earState" class="state awake">motor on</span>
-          </figcaption>
-        </figure>
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-text">
+      <h1 id="name" class="name"><span>Gauri</span><span>Savale</span></h1>
+      <p class="intro">I'm a computer science student at Symbiosis Institute of Technology, building AI that sees, reads and listens: a webcam that stops a car when the driver's eyes close, a chatbot that knows when to hand over a helpline, and a code reviewer that runs entirely in your browser.</p>
+      <div class="actions">
+        <a class="btn" href="#work">Try the live demos</a>
+        <a class="btn btn-quiet" href="assets/Gauri_Savale_Resume.pdf" download>Download résumé</a>
       </div>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/gaurisavale" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/gaurisavale" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:gauri.s.savale@gmail.com">Email</a></li>
+      </ul>
     </div>
 
-    <div class="section alt">
-      <div class="wrap split">
-        <h2 class="label">About me</h2>
-        <div class="body">
-          <p class="big">I like projects that go end to end, where the code ends up doing something you can see.</p>
-          <p>I'm a third-year B.Tech Computer Science student at Symbiosis Institute of Technology, Pune. My projects so far include a real-time drowsiness detector that slows a model vehicle, a CBT-based mental health chatbot with crisis escalation, and a pipeline that turns fiction into synchronised audio and visuals.</p>
-          <p>Right now I'm focused on building: sharpening my AI/ML and full-stack skills through projects, and building my cybersecurity foundations alongside.</p>
-          <dl class="facts">
-            <div><dt>Focus</dt><dd>AI/ML, Computer Vision, NLP</dd></div>
-            <div><dt>Currently</dt><dd>Building projects</dd></div>
-            <div><dt>Learning</dt><dd>Network &amp; cloud security</dd></div>
-            <div><dt>Based in</dt><dd>Nagpur / Pune</dd></div>
-          </dl>
-
-          <h3 class="sub">Career interests</h3>
-          <p>Looking for internships in <strong>applied AI / ML</strong>, <strong>computer vision</strong> and <strong>security engineering</strong>, where I can ship working systems and keep learning from people who build them well.</p>
-        </div>
-      </div>
-    </div>
+    <figure class="portrait" aria-label="Photo of Gauri Savale with a computer-vision detection overlay">
+      <img src="assets/profile.jpg" alt="Gauri Savale" width="900" height="900">
+      <div class="det det-face" aria-hidden="true"><span class="det-label">gauri_savale 0.99</span></div>
+      <div class="det det-eyes" aria-hidden="true"><span class="det-label">eyes open · motor on</span></div>
+      <figcaption class="readout" aria-hidden="true">
+        <span>Nagpur, India</span>
+        <span>Open to internships</span>
+      </figcaption>
+    </figure>
   </section>
 
-  <!-- ============ EDUCATION ============ -->
-  <section id="education" class="panel section" role="tabpanel" aria-label="Education">
-    <div class="wrap split">
-      <h2 class="label">Education</h2>
-      <div class="body">
-        <ol class="timeline">
-          <li>
-            <span class="when mono">2024 – present</span>
-            <h3>B.Tech in Computer Science</h3>
-            <p>Symbiosis Institute of Technology, Pune</p>
-          </li>
-          <li>
-            <span class="when mono">Year: add</span>
-            <h3>Class XII (Higher Secondary)</h3>
-            <p class="todo">Add school / junior college name and board</p>
-          </li>
-          <li>
-            <span class="when mono">Year: add</span>
-            <h3>Class X (Secondary)</h3>
-            <p class="todo">Add school name and board</p>
-          </li>
-        </ol>
+  <!-- LIVE DEMOS -->
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Run my projects here</h2>
+        <p>Every project here runs live on this page. Pick one, press run, and use it like the real thing.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="panel section" role="tabpanel" aria-label="Skills">
-    <div class="wrap split">
-      <h2 class="label">Technical skills</h2>
-      <div class="body">
-        <div class="skill-grid">
-          <div class="skill-group">
-            <h3>Languages</h3>
-            <ul class="meters">
-              <li><span>Python</span><meter min="0" max="5" value="4.5">4.5/5</meter></li>
-              <li><span>JavaScript</span><meter min="0" max="5" value="3.5">3.5/5</meter></li>
-              <li><span>SQL / PL/SQL</span><meter min="0" max="5" value="3.5">3.5/5</meter></li>
-              <li><span>C</span><meter min="0" max="5" value="3">3/5</meter></li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>AI / ML</h3>
-            <ul class="chips">
-              <li>NLP</li><li>Computer Vision</li><li>Sentiment Analysis</li><li>Generative AI</li><li>Machine Learning</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Frameworks &amp; libraries</h3>
-            <ul class="chips">
-              <li>Django</li><li>React</li><li>Next.js</li><li>OpenCV</li><li>Pandas</li><li>Matplotlib</li><li>Spotipy</li><li>Firebase</li><li>Arduino</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>CS fundamentals</h3>
-            <ul class="chips">
-              <li>Data Structures &amp; Algorithms</li><li>DBMS &amp; Triggers</li><li>SDLC</li><li>Debugging</li><li>Linux (RHEL)</li><li>Ansible</li>
-            </ul>
-          </div>
-          <div class="skill-group wide">
-            <h3>Cybersecurity <span class="tag">learning</span></h3>
-            <ul class="chips">
-              <li>Network Security</li><li>Cloud Security</li><li>Risk Management</li><li>Threat Analysis</li>
-            </ul>
-          </div>
-        </div>
+      <div class="switch" role="tablist" aria-label="Live demos">
+        <button role="tab" id="tab-crx" aria-controls="demo-stage" aria-selected="true" data-demo="crx">CodeReviewX</button>
+        <button role="tab" id="tab-me" aria-controls="demo-stage" aria-selected="false" data-demo="me">MindEase</button>
+        <button role="tab" id="tab-vt" aria-controls="demo-stage" aria-selected="false" data-demo="vt">VisionTale</button>
+        <button role="tab" id="tab-mu" aria-controls="demo-stage" aria-selected="false" data-demo="mu">Musify</button>
+      </div>
 
-        <!-- Resume skill extractor -->
-        <div class="extractor" id="extractor">
-          <div class="ex-head">
-            <h3>Resume skill extractor</h3>
-            <p class="note">Upload a resume (PDF or TXT) and it lists every skill it finds, grouped by area, and shows which ones we share. It runs in your browser, so the file is never uploaded anywhere.</p>
+      <div class="stage" id="demo-stage" role="tabpanel" aria-labelledby="tab-crx">
+        <div class="screen">
+          <div class="screen-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url" id="demoUrl">gaurisavale.github.io/CodeReviewX</span>
+            <a class="screen-open" id="demoOpen" href="#" target="_blank" rel="noopener">Open in new tab</a>
           </div>
-          <div id="dropZone" class="drop">
-            <div class="ex-actions">
-              <button type="button" class="btn btn-primary" id="pickResume">Upload a resume</button>
-              <button type="button" class="btn btn-ghost" id="useMyResume">Try it on my resume</button>
+          <div class="screen-body">
+            <div class="poster" id="demoPoster">
+              <div class="det det-poster" aria-hidden="true"></div>
+              <p class="poster-title" id="posterTitle">Review a Python file</p>
+              <p class="poster-note" id="posterNote">Loads a sample order-processing script and scores every function. The real analyzer runs in your browser.</p>
+              <button type="button" class="btn btn-run" id="runDemo">Run CodeReviewX</button>
             </div>
-            <p class="drop-hint">or drag a PDF / TXT file here</p>
-            <input id="resumeInput" type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+            <iframe id="demoFrame" title="Live demo" hidden loading="lazy" allow="clipboard-write"></iframe>
           </div>
-          <p id="exStatus" class="ex-status" role="status"></p>
-          <div id="exResults" class="ex-results" hidden></div>
         </div>
+
+        <article class="demo-info" id="demoInfo" aria-live="polite"></article>
       </div>
     </div>
   </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="panel section" role="tabpanel" aria-label="Projects">
+  <!-- MORE PROJECTS -->
+  <section class="more wrap" aria-labelledby="more-title">
+    <h2 id="more-title">Also built: hardware</h2>
+    <ol class="rows">
+      <li class="row">
+        <div class="row-year">2026</div>
+        <div class="row-main">
+          <h3>Driver drowsiness detection with vehicle control</h3>
+          <p>A webcam tracks the driver's eyes with OpenCV. When the eyes close or look away, Python signals an Arduino over serial and the model car slows to a stop; it starts again once the eyes are back.</p>
+          <ul class="stack"><li>Python</li><li>OpenCV</li><li>PySerial</li><li>Arduino (C++)</li><li>L298N motor driver</li></ul>
+        </div>
+        <div class="row-links">
+          <a href="https://github.com/gaurisavale/drowsiness-detection" target="_blank" rel="noopener">Source</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-title">About</h2>
+        <p class="lead">I like projects that go all the way from an idea to something you can switch on and watch work.</p>
+        <p>I'm a third-year B.Tech Computer Science student. Most of what I build sits where AI meets a real person: a driver, someone having a hard night, a developer staring at a messy file. Alongside that I'm building a foundation in Linux and security, through Red Hat and Cisco coursework.</p>
+        <p>I'm looking for internships in applied AI/ML, computer vision or security engineering, on a team that ships working systems.</p>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Studying</dt>
+          <dd>B.Tech Computer Science, Symbiosis Institute of Technology <span class="when">2024 to present</span></dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd>Virtual internship, ServiceNow with AICTE and SmartBridge <span class="when">2026</span></dd>
+          <dd>Member, ACM Student Chapter: talks, workshops and hackathons <span class="when">2024 to present</span></dd>
+        </div>
+        <div>
+          <dt>AI / ML</dt>
+          <dd>Computer vision, NLP, sentiment analysis, generative AI, OpenCV, Pandas</dd>
+        </div>
+        <div>
+          <dt>Building</dt>
+          <dd>Python, JavaScript, TypeScript, SQL and PL/SQL, C, React, Next.js, Django, FastAPI, Firebase, Arduino</dd>
+        </div>
+        <div>
+          <dt>Systems</dt>
+          <dd>Linux (RHEL), Ansible, Docker, network and cloud security fundamentals</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="certs-section wrap" aria-labelledby="cert-title">
+    <div class="section-head">
+      <h2 id="cert-title">Certificates</h2>
+      <p>Select one to see the full certificate.</p>
+    </div>
+    <ul class="certs" id="certGrid"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="label">Projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI / ML</button>
-          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
-          <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware</button>
-          <button type="button" class="filter" data-filter="data" aria-pressed="false">Data</button>
-        </div>
+      <h2 id="contact-title">Let's build something</h2>
+      <p class="contact-lead">Hiring for an internship, starting a project, or want to talk computer vision? Email is the fastest way to reach me.</p>
+      <div class="email-row">
+        <a class="email" href="mailto:gauri.s.savale@gmail.com" id="emailLink">gauri.s.savale@gmail.com</a>
+        <button type="button" class="btn btn-light" id="copyEmail">Copy email</button>
       </div>
-
-      <div class="projects">
-        <article class="project featured" data-tags="ai hardware">
-          <div class="project-top"><span class="year mono">2026</span><span class="kind mono">CV + embedded</span></div>
-          <h3>Vision-Based Driver Drowsiness Detection &amp; Smart Vehicle Control</h3>
-          <p>A webcam watches the driver's eyes in real time using OpenCV. If the eyes disappear (closed or looking away), the Python script tells an Arduino over serial to stop the vehicle's motor. When the eyes are detected again, the motor starts back up.</p>
-          <ul class="points">
-            <li>Eye detection with OpenCV's Haar cascade classifier, drawn live on the video feed</li>
-            <li>Python sends <code>1</code> or <code>0</code> over USB serial; the Arduino drives the motor through an L298N driver with PWM speed control</li>
-          </ul>
-          <ul class="stack mono"><li>Python</li><li>OpenCV</li><li>PySerial</li><li>Arduino (C++)</li></ul>
-          <div class="links"><a class="code-link" href="https://github.com/gaurisavale/drowsiness-detection" target="_blank" rel="noopener">View code →</a></div>
-        </article>
-
-        <article class="project" data-tags="ai web">
-          <div class="project-top"><span class="year mono">2026</span><span class="kind mono">NLP chatbot</span></div>
-          <h3>MindEase: AI Mental Health Chatbot</h3>
-          <p>A chatbot giving CBT-based emotional support, with sentiment analysis and intent classification. Crisis detection escalates high-risk sessions, and sessions are anonymised with private, persistent history.</p>
-          <ul class="stack mono"><li>Python</li><li>Django</li><li>NLP</li><li>MySQL / Firebase</li><li>JavaScript</li></ul>
-          <div class="links"><a class="code-link" href="https://github.com/gaurisavale/mindease" target="_blank" rel="noopener">View code →</a></div>
-        </article>
-
-        <article class="project" data-tags="ai web">
-          <div class="project-top"><span class="kind mono">AI dev tool</span></div>
-          <h3>CodeReviewX: Explainable AI Code Review</h3>
-          <p>Upload code and get a review you can trust. It runs deterministic structural analysis first (AST for Python, heuristics for JS, TS, Java and C/C++), then an LLM explains only the verified findings. Results show as a function-health graph, heatmap, risk flags and refactoring tips.</p>
-          <ul class="stack mono"><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>Python AST</li><li>OpenAI API</li><li>Docker</li></ul>
-          <div class="links"><a class="code-link" href="https://github.com/gaurisavale/CodeReviewX" target="_blank" rel="noopener">View code →</a></div>
-        </article>
-
-        <article class="project" data-tags="ai web">
-          <div class="project-top"><span class="year mono">2026</span><span class="kind mono">GenAI pipeline</span></div>
-          <h3>VisionTale: Cinematic Stories from Text</h3>
-          <p>Write a short scene and it becomes a narrated mini film. The text is split into story beats, an AI image is generated for each, and the browser reads it aloud while highlighting every spoken word. Factual text is detected first and skips image generation, and scenes are generated in parallel, cutting the wait from about 20s to 4s.</p>
-          <ul class="stack mono"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Pollinations.ai</li><li>Web Speech API</li></ul>
-          <div class="links">
-            <a class="code-link" href="https://shader-hero-two.vercel.app" target="_blank" rel="noopener">Live demo →</a>
-            <a class="code-link" href="https://github.com/gaurisavale/visiontale" target="_blank" rel="noopener">View code →</a>
-          </div>
-        </article>
-
-        <article class="project" data-tags="data web">
-          <div class="project-top"><span class="year mono">2025</span><span class="kind mono">Data + web app</span></div>
-          <h3>Musify: Playlist Analyzer</h3>
-          <p>Breaks down a playlist's genres, moods, artists and eras with hand-built SVG charts. Log in with Spotify, upload a CSV or try a demo playlist. It also suggests new songs, reorders tracks into a smooth energy arc, and compares two playlists. Started as a Python + Spotipy notebook, rebuilt as a web app.</p>
-          <ul class="stack mono"><li>JavaScript</li><li>Spotify Web API</li><li>OAuth PKCE</li><li>SVG charts</li></ul>
-          <div class="links">
-            <a class="code-link" href="https://gaurisavale.github.io/Musify/" target="_blank" rel="noopener">Live demo →</a>
-            <a class="code-link" href="https://github.com/gaurisavale/Musify" target="_blank" rel="noopener">View code →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CERTIFICATES ============ -->
-  <section id="certificates" class="panel section" role="tabpanel" aria-label="Certificates">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="label">Certificates</h2>
-        <p class="note">Tap a certificate to view it.</p>
-      </div>
-      <div class="certs" id="certGrid"></div>
-    </div>
-  </section>
-
-  <!-- ============ ACHIEVEMENTS + CONTRIBUTIONS ============ -->
-  <section id="achievements" class="panel section" role="tabpanel" aria-label="Achievements">
-    <div class="wrap two-col">
-      <div>
-        <h2 class="label">Achievements</h2>
-        <ul class="list">
-          <li><strong>Red Hat System Administration I</strong><span>Certified, April 2026</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="label">Contributions</h2>
-        <ul class="list">
-          <li><strong>ACM Student Chapter, SIT</strong><span>Active member since 2024. Technical talks, workshops and hackathons.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="panel section" role="tabpanel" aria-label="Contact">
-    <div class="wrap two-col">
-      <div>
-        <h2 class="label">Contact</h2>
-        <p class="big">Open to internships, project collaborations and a good conversation about AI.</p>
-        <div class="contact-line">
-          <span class="mono" id="emailText">gauri.s.savale@gmail.com</span>
-          <button type="button" class="btn btn-small" id="copyEmail">Copy</button>
-        </div>
-        <ul class="hero-links">
-          <li><a href="https://www.linkedin.com/in/gaurisavale" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/gaurisavale" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="assets/Gauri_Savale_Resume.pdf" download>Resume (PDF)</a></li>
-        </ul>
-      </div>
-      <form id="contactForm" class="form" novalidate>
-        <label for="cName">Your name</label>
-        <input id="cName" name="name" type="text" autocomplete="name" required>
-        <label for="cEmail">Your email</label>
-        <input id="cEmail" name="email" type="email" autocomplete="email" required>
-        <label for="cMsg">Message</label>
-        <textarea id="cMsg" name="message" rows="4" required></textarea>
-        <button class="btn btn-primary" type="submit">Write to Gauri</button>
-        <p id="formNote" class="form-note" role="status"></p>
-      </form>
+      <ul class="social social-light">
+        <li><a href="https://www.linkedin.com/in/gaurisavale" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/gaurisavale" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="assets/Gauri_Savale_Resume.pdf" download>Résumé (PDF)</a></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-inner">
+<footer class="foot">
+  <div class="wrap foot-inner">
     <span>© <span id="year">2026</span> Gauri Savale</span>
-    <span class="mono">Built with HTML, CSS and vanilla JavaScript</span>
+    <span>Designed and built by hand, no frameworks.</span>
   </div>
 </footer>
 
-<!-- Certificate viewer -->
 <dialog id="certDialog" class="dialog" aria-labelledby="dlgTitle">
   <div class="dialog-head">
-    <h3 id="dlgTitle">Certificate</h3>
-    <button type="button" class="icon-btn" id="dlgClose" aria-label="Close">✕</button>
+    <div>
+      <h3 id="dlgTitle">Certificate</h3>
+      <p id="dlgMeta"></p>
+    </div>
+    <button type="button" class="close" id="dlgClose" aria-label="Close certificate">✕</button>
   </div>
-  <div class="dialog-body" id="dlgBody"></div>
+  <img id="dlgImg" alt="">
+  <p class="dialog-foot" id="dlgFoot"></p>
 </dialog>
 
-<script src="script.js?v=13"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js?v=20"></script>
 </body>
 </html>
