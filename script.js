@@ -5,8 +5,8 @@
 const DEMOS = {
   crx: {
     name: "CodeReviewX",
-    url: "https://gaurisavale.github.io/CodeReviewX/dashboard/analyze/?demo=1",
-    display: "gaurisavale.github.io/CodeReviewX",
+    url: "https://code-review-x-one.vercel.app/dashboard/analyze?demo=1",
+    display: "code-review-x-one.vercel.app",
     posterTitle: "Review a Python file",
     posterNote: "Loads a sample order-processing script and scores every function. The real Python analyzer runs inside your browser, so nothing is uploaded.",
     run: "Run CodeReviewX",
@@ -22,8 +22,8 @@ const DEMOS = {
   },
   me: {
     name: "MindEase",
-    url: "https://gaurisavale.github.io/mindease/",
-    display: "gaurisavale.github.io/mindease",
+    url: "https://mindease-xqbz.vercel.app/#chat",
+    display: "mindease-xqbz.vercel.app",
     posterTitle: "Talk to a wellness companion",
     posterNote: "Try the chat, a guided thought record, the PHQ-9 and GAD-7 self-checks, or paced breathing. Works in English, Hindi, Marathi and Hinglish.",
     run: "Run MindEase",

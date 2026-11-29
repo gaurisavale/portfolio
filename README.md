@@ -28,7 +28,7 @@ assets/
 
 | Project | Demo URL | Hosting |
 |---|---|---|
-| CodeReviewX | https://gaurisavale.github.io/CodeReviewX/ | GitHub Pages, built by the repo's `pages.yml` workflow |
-| MindEase | https://gaurisavale.github.io/mindease/ | GitHub Pages from the repo root |
+| CodeReviewX | https://code-review-x-one.vercel.app | Vercel |
+| MindEase | https://mindease-xqbz.vercel.app | Vercel |
 | VisionTale | https://shader-hero-two.vercel.app | Vercel |
 | Musify | https://gaurisavale.github.io/Musify/ | GitHub Pages |
