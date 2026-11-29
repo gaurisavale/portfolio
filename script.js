@@ -75,11 +75,8 @@ const DEMOS = {
 
 // Images live in assets/certificates/ (full size) and assets/certificates/thumbs/.
 const CERTIFICATES = [
-  { title: "Mastering Agentic AI: From Prompt to Protocols to Production", issuer: "Udemy", date: "Aug 2026", file: "udemy-agentic-ai.jpg",
-    verify: "https://ude.my/UC-79f26fb9-40d7-47e3-8d02-edf84ce5c157" },
-  { title: "Network Automation with Red Hat Ansible Automation Platform (DO457)", issuer: "Red Hat", date: "Jul 2026", file: "redhat-do457.jpg",
-    verify: "https://www.credly.com/badges/72f47bc8-1907-4037-9d03-9d4f9d2e2ea2" },
-  { title: "Virtual Internship Program", issuer: "ServiceNow University, AICTE and SmartBridge", date: "Jun 2026", file: "servicenow-virtual-internship.jpg" },
+  // Same list as the résumé, newest first. Entries without `file` show a text card until an image is added.
+  { title: "Cybersecurity Essentials", issuer: "Cisco Networking Academy", date: "Jun 2026" },
   { title: "Red Hat System Administration I (RH124)", issuer: "Red Hat", date: "Apr 2026", file: "redhat-rh124.jpg" },
   { title: "Data Structures and Algorithms using Python, Part 1", issuer: "Infosys Springboard", date: "Nov 2025", file: "infosys-dsa.jpg" },
   { title: "Cloud Security Essentials for Executives", issuer: "AWS Training & Certification", date: "Jul 2025", file: "aws-cloud-security.jpg" },
@@ -172,6 +169,13 @@ function toast(msg) {
 (function certificates() {
   const grid = $("#certGrid"), dlg = $("#certDialog");
   CERTIFICATES.forEach(c => {
+    if (!c.file) { // no image yet: a text card, not clickable
+      grid.append(h("li", { class: "cert" },
+        h("span", { class: "cert-img cert-text" }, h("span", { text: c.issuer })),
+        h("span", { class: "cert-title", text: c.title }),
+        h("span", { class: "cert-meta", text: `${c.issuer}, ${c.date}` })));
+      return;
+    }
     const btn = h("button", { type: "button", "aria-label": `View certificate: ${c.title}, ${c.issuer}` },
       h("span", { class: "cert-img" },
         h("img", { src: "assets/certificates/thumbs/" + c.file, alt: "", loading: "lazy", width: "640", height: "480" }),

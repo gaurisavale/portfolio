@@ -227,6 +227,7 @@ p { margin: 0 0 1em; }
 .cert-img .det { inset: 8px; --l: 14px; --t: 3px; opacity: 0; transition: opacity .2s; }
 .cert button:hover .cert-img img { transform: scale(1.03); }
 .cert button:hover .det, .cert button:focus-visible .det { opacity: 1; }
+.cert-text { display: grid; place-items: center; text-align: center; padding: 1.2rem; font-weight: 800; font-variation-settings: var(--wide); font-size: 1.1rem; color: var(--ink-2); }
 .cert-title { display: block; font-weight: 700; margin-top: .7rem; line-height: 1.3; }
 .cert-meta { display: block; font-size: .88rem; color: var(--ink-2); font-variation-settings: var(--narrow); margin-top: .2rem; }
 
