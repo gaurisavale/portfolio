@@ -75,7 +75,12 @@ const DEMOS = {
 
 // Images live in assets/certificates/ (full size) and assets/certificates/thumbs/.
 const CERTIFICATES = [
-  // Same list as the résumé, newest first. Entries without `file` show a text card until an image is added.
+  // Same list and order as the résumé, newest first. Entries without `file` show a text card until an image is added.
+  { title: "Mastering Agentic AI: From Prompt to Protocols to Production", issuer: "Udemy", date: "Aug 2026", file: "udemy-agentic-ai.jpg",
+    verify: "https://ude.my/UC-79f26fb9-40d7-47e3-8d02-edf84ce5c157" },
+  { title: "Network Automation with Red Hat Ansible Automation Platform (DO457)", issuer: "Red Hat", date: "Jul 2026", file: "redhat-do457.jpg",
+    verify: "https://www.credly.com/badges/72f47bc8-1907-4037-9d03-9d4f9d2e2ea2" },
+  { title: "Virtual Internship Program", issuer: "ServiceNow University, AICTE and SmartBridge", date: "Jun 2026", file: "servicenow-virtual-internship.jpg" },
   { title: "Cybersecurity Essentials", issuer: "Cisco Networking Academy", date: "Jun 2026" },
   { title: "Red Hat System Administration I (RH124)", issuer: "Red Hat", date: "Apr 2026", file: "redhat-rh124.jpg" },
   { title: "Data Structures and Algorithms using Python, Part 1", issuer: "Infosys Springboard", date: "Nov 2025", file: "infosys-dsa.jpg" },

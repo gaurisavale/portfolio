@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gauri Savale · AI & computer vision projects</title>
+  <meta name="description" content="Computer science student building AI that sees, reads and listens. Try CodeReviewX and MindEase live, right on the page.">
+  <link rel="canonical" href="https://gaurisavale.github.io/portfolio/">
+  <meta name="theme-color" content="#0D0B1E">
+  <meta name="color-scheme" content="dark">
+
+  <meta name="author" content="Gauri Savale">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to projects</a>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="#top" class="mark" aria-label="Gauri Savale, back to top">GS</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-small" href="assets/Gauri_Savale_Resume.pdf?v=2026-11b" download>Résumé</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-text">
+      <h1 id="name" class="name"><span>Gauri</span><span>Savale</span></h1>
+      <p class="intro">I'm a computer science student at Symbiosis Institute of Technology, building AI that sees, reads and listens: a webcam that stops a car when the driver's eyes close, a chatbot that knows when to hand over a helpline, and a code reviewer that runs entirely in your browser.</p>
+      <div class="actions">
+        <a class="btn" href="#work">Try the live demos</a>
+        <a class="btn btn-quiet" href="assets/Gauri_Savale_Resume.pdf?v=2026-11b" download>Download résumé</a>
+      </div>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/gauri-savale-030706gs" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/gaurisavale" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:gauri.s.savale@gmail.com">Email</a></li>
+      </ul>
+    </div>
+
+    <figure class="portrait" aria-label="Photo of Gauri Savale with a computer-vision detection overlay">
+      <img src="assets/profile.jpg" alt="Gauri Savale" width="900" height="900">
+      <div class="det det-face" aria-hidden="true"><span class="det-label">gauri_savale 0.99</span></div>
+      <div class="det det-eyes" aria-hidden="true"><span class="det-label">eyes open · motor on</span></div>
+      <figcaption class="readout" aria-hidden="true">
+        <span>Nagpur, India</span>
+        <span>Open to internships</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- LIVE DEMOS -->
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Run my projects here</h2>
+        <p>Every project here runs live on this page. Pick one, press run, and use it like the real thing.</p>
+      </div>
+
+      <div class="switch" role="tablist" aria-label="Live demos">
+        <button role="tab" id="tab-crx" aria-controls="demo-stage" aria-selected="true" data-demo="crx">CodeReviewX</button>
+        <button role="tab" id="tab-me" aria-controls="demo-stage" aria-selected="false" data-demo="me">MindEase</button>
+        <button role="tab" id="tab-vt" aria-controls="demo-stage" aria-selected="false" data-demo="vt">VisionTale</button>
+        <button role="tab" id="tab-mu" aria-controls="demo-stage" aria-selected="false" data-demo="mu">Musify</button>
+      </div>
+
+      <div class="stage" id="demo-stage" role="tabpanel" aria-labelledby="tab-crx">
+        <div class="screen">
+          <div class="screen-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url" id="demoUrl">code-review-x-one.vercel.app</span>
+            <a class="screen-open" id="demoOpen" href="#" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+          <div class="screen-body">
+            <div class="poster" id="demoPoster">
+              <div class="det det-poster" aria-hidden="true"></div>
+              <p class="poster-title" id="posterTitle">Review a Python file</p>
+              <p class="poster-note" id="posterNote">Loads a sample order-processing script and scores every function. The real analyzer runs in your browser.</p>
+              <button type="button" class="btn btn-run" id="runDemo">Run CodeReviewX</button>
+            </div>
+            <iframe id="demoFrame" title="Live demo" hidden loading="lazy" allow="clipboard-write"></iframe>
+          </div>
+        </div>
+
+        <article class="demo-info" id="demoInfo" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS -->
+  <section class="more wrap" aria-labelledby="more-title">
+    <h2 id="more-title">Also built: hardware</h2>
+    <ol class="rows">
+      <li class="row">
+        <div class="row-year">2026</div>
+        <div class="row-main">
+          <h3>Driver drowsiness detection with vehicle control</h3>
+          <p>A webcam tracks the driver's eyes with OpenCV. When the eyes close or look away, Python signals an Arduino over serial and the model car slows to a stop; it starts again once the eyes are back.</p>
+          <ul class="stack"><li>Python</li><li>OpenCV</li><li>PySerial</li><li>Arduino (C++)</li><li>L298N motor driver</li></ul>
+        </div>
+        <div class="row-links">
+          <a href="https://github.com/gaurisavale/drowsiness-detection" target="_blank" rel="noopener">Source</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-title">About</h2>
+        <p class="lead">I like projects that go all the way from an idea to something you can switch on and watch work.</p>
+        <p>I'm a third-year B.Tech Computer Science student. Most of what I build sits where AI meets a real person: a driver, someone having a hard night, a developer staring at a messy file. I train and evaluate models end to end, and as a cybersecurity intern I tested web apps and APIs against the OWASP Top 10, so I build with security in mind.</p>
+        <p>I'm looking for internships in applied AI/ML, computer vision or security engineering, on a team that ships working systems.</p>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Studying</dt>
+          <dd>B.Tech Computer Science, Symbiosis Institute of Technology, Nagpur <span class="when">2024 to present</span></dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd>Software Engineering Intern, ServiceNow <span class="when">2026</span></dd>
+          <dd>Cybersecurity Intern, MasterSoft ERP Solutions: web app and API security testing <span class="when">Jun to Jul 2026</span></dd>
+          <dd>Member, ACM Student Chapter <span class="when">2024 to present</span></dd>
+        </div>
+        <div>
+          <dt>AI / ML</dt>
+          <dd>Machine learning (logistic regression, gradient boosting), model evaluation (AUC, cross-validation), feature engineering, NLP, computer vision, generative AI</dd>
+        </div>
+        <div>
+          <dt>Building</dt>
+          <dd>Python, JavaScript, TypeScript, C, SQL; scikit-learn, NumPy, Pandas, OpenCV, FastAPI, Django, SQLAlchemy, React, Next.js</dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd>Git, GitHub Actions, Docker, pytest, Linux (Red Hat), Postman, MySQL, Firebase</dd>
+        </div>
+        <div>
+          <dt>Security</dt>
+          <dd>OWASP Top 10, VAPT, secure SDLC, CVSS risk assessment, Burp Suite, Nmap</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="certs-section wrap" aria-labelledby="cert-title">
+    <div class="section-head">
+      <h2 id="cert-title">Certificates</h2>
+      <p>Select one to see the full certificate.</p>
+    </div>
+    <ul class="certs" id="certGrid"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Let's build something</h2>
+      <p class="contact-lead">Hiring for an internship, starting a project, or want to talk computer vision? Email is the fastest way to reach me.</p>
+      <div class="email-row">
+        <a class="email" href="mailto:gauri.s.savale@gmail.com" id="emailLink">gauri.s.savale@gmail.com</a>
+        <button type="button" class="btn btn-light" id="copyEmail">Copy email</button>
+      </div>
+      <ul class="social social-light">
+        <li><a href="https://www.linkedin.com/in/gauri-savale-030706gs" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/gaurisavale" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="assets/Gauri_Savale_Resume.pdf?v=2026-11b" download>Résumé (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Gauri Savale</span>
+    <span>Designed and built by hand, no frameworks.</span>
+  </div>
+</footer>
+
+<dialog id="certDialog" class="dialog" aria-labelledby="dlgTitle">
+  <div class="dialog-head">
+    <div>
+      <h3 id="dlgTitle">Certificate</h3>
+      <p id="dlgMeta"></p>
+    </div>
+    <button type="button" class="close" id="dlgClose" aria-label="Close certificate">✕</button>
+  </div>
+  <img id="dlgImg" alt="">
+  <p class="dialog-foot" id="dlgFoot"></p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js?v=24"></script>
+</body>
+</html>
